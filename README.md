@@ -1,60 +1,86 @@
-# Handwritten Digit Recognition using Artificial Neural Networks (ANN)
+# Handwritten Digit Recognition using an Artificial Neural Network (ANN)
 
-**Author:** Itisha Maheshwari  
-
-**Registration Number:** 23BCE10851
-
-**Application Number:** IN26011626
-
-**Batch Number:** 1A
-
-**Email ID:** itisha.23bce10851@vitbhopal.ac.in  
+A fully connected neural network built with TensorFlow/Keras that classifies handwritten digits (0 to 9) from the MNIST dataset. A typical application is automating postal code recognition.
 
 ## Objective
-The objective of this project is to develop an Artificial Neural Network (ANN) using TensorFlow/Keras to classify handwritten digits (0–9) from the MNIST dataset to automate postal code recognition[cite: 2].
 
-## Dataset Link
-- [Kaggle: MNIST in CSV](https://www.kaggle.com/datasets/oddrationale/mnist-in-csv)[cite: 2]
+Build, train, and evaluate a multi-layer ANN for 10-class digit classification, and analyze its performance with accuracy, loss curves, a confusion matrix, and a classification report.
 
-## Libraries Used
-- `pandas`
-- `numpy`
-- `matplotlib`
-- `seaborn`
-- `tensorflow` / `keras`
-- `scikit-learn`
-- `kaggle`
+## Dataset
+
+- **Source:** [Kaggle: MNIST in CSV](https://www.kaggle.com/datasets/oddrationale/mnist-in-csv)
+- **Input:** 28 x 28 grayscale images, flattened to 784 pixel features
+- **Target:** digit label (0 to 9)
+- **Samples used:** 60,000 labeled images, split into 48,000 for training and 12,000 for testing
 
 ## Methodology
-1. **Data Understanding**: Analyzed $28 \times 28$ pixel feature representations (784 features) and visualized raw digit samples[cite: 2].
-2. **Data Preprocessing**:
-   - Verified no missing values[cite: 2].
-   - Normalized pixel values to the range $[0, 1]$[cite: 2].
-   - Split dataset into 80% training (48,000 samples) and 20% testing (12,000 samples)[cite: 2].
-   - Applied One-Hot Encoding to the target labels[cite: 2].
-3. **Model Architecture**:
-   - **Input Layer**: 784 nodes[cite: 2]
-   - **Hidden Layer 1**: 128 neurons (ReLU activation)[cite: 2]
-   - **Hidden Layer 2**: 64 neurons (ReLU activation)[cite: 2]
-   - **Output Layer**: 10 neurons (Softmax activation)[cite: 2]
-4. **Model Compilation & Training**:
-   - **Optimizer**: Adam[cite: 2]
-   - **Loss Function**: Categorical Crossentropy[cite: 2]
-   - Trained for 10 epochs[cite: 2].
-5. **Evaluation**: Computed test accuracy, loss, confusion matrix, classification report, and plotted accuracy/loss curves per epoch[cite: 2].
 
-## Model Architecture Summary
+### 1. Data Understanding
+Examined the 784-feature pixel representation and visualized sample digits.
 
-| Layer | Type | Output Shape | Param # |
-| :--- | :--- | :--- | :--- |
-| `dense` | Dense (ReLU) | (None, 128) | 100,480 |
-| `dense_1` | Dense (ReLU) | (None, 64) | 8,256 |
-| `dense_2` | Dense (Softmax) | (None, 10) | 650 |
+### 2. Preprocessing
+- Verified there were no missing values.
+- Normalized pixel values to the range [0, 1].
+- Split the data 80/20 into training (48,000) and testing (12,000) sets.
+- One-hot encoded the target labels.
+
+### 3. Model Architecture
+
+| Layer | Type | Output Shape | Parameters |
+|---|---|---|---|
+| `dense` | Dense (128 units, ReLU) | (None, 128) | 100,480 |
+| `dense_1` | Dense (64 units, ReLU) | (None, 64) | 8,256 |
+| `dense_2` | Dense (10 units, Softmax) | (None, 10) | 650 |
+
+Total trainable parameters: **109,386**.
+
+### 4. Compilation and Training
+- **Optimizer:** Adam
+- **Loss function:** Categorical crossentropy
+- **Epochs:** 10
+
+### 5. Evaluation
+Test accuracy and loss, confusion matrix, classification report, and accuracy/loss curves per epoch.
 
 ## Results
-- **Test Accuracy:** 97.41%[cite: 2]
-- **Test Loss:** 0.0983[cite: 2]
-- **Macro F1-Score:** 0.9739[cite: 2]
 
-## Conclusion
-The multi-layer ANN accurately classifies handwritten digits, proving the effectiveness of deep hidden layers for automatic feature extraction[cite: 2]. While fully connected networks perform well on normalized datasets like MNIST, CNN architectures remain preferable for complex computer vision tasks due to spatial translation invariance[cite: 2].
+| Metric | Value |
+|---|---|
+| Test accuracy | 97.41% |
+| Test loss | 0.0983 |
+| Macro F1-score | 0.9739 |
+
+<!-- Add your plots: accuracy/loss curves and confusion matrix -->
+
+## Key Takeaways
+
+- A simple network with two hidden layers reaches about 97% accuracy on MNIST.
+- Normalizing pixel values and using one-hot labels with a softmax output and categorical crossentropy loss is the standard setup for multi-class classification.
+
+## Limitations
+
+- **Flattening discards spatial structure.** A fully connected network treats each pixel independently, so it cannot exploit local patterns in the image.
+- **MNIST is a clean, easy benchmark.** Results may not carry over to messier real-world handwriting, such as scanned postal codes with noise and varied styles.
+- **No regularization or tuning.** The architecture and hyperparameters were not tuned, and no dropout or early stopping was used.
+
+## Future Work
+
+- Build a Convolutional Neural Network (CNN) and compare it with this ANN, since CNNs are designed to use spatial structure in images.
+- Add dropout and early stopping, and tune the layer sizes and learning rate.
+- Analyze the most common misclassified digits from the confusion matrix.
+- Test on the separate official MNIST test set.
+
+## Tech Stack
+
+Python, TensorFlow/Keras, pandas, NumPy, scikit-learn, Matplotlib, Seaborn
+
+## How to Run
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+pip install tensorflow pandas numpy scikit-learn matplotlib seaborn
+jupyter notebook
+```
+
+Download the dataset from the Kaggle link above and place it in the project folder before running the notebook.
